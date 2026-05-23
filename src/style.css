@@ -6,7 +6,7 @@ body {
 
 header {
   position: relative;
-  background-image: url("fondo.png");
+  background-image: url("/fondo.png");
   background-size: cover;
   background-position: center;
   padding: 20px 0 40px;
@@ -1089,7 +1089,7 @@ button.telefono:hover {
 
 @media (max-width: 500px){
   header {
-    background-image: url("LOGO.png");
+    background-image: url("/LOGO.png");
     width: 290px;
     height: 290px;
     margin: 0 auto 20px;
