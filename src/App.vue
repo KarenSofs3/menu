@@ -1,7 +1,6 @@
 <template>
   <div class="contenedor">
-    <header>
-      <div class="barra">
+    <div class="barra">
         <div class="navegacion">
           <a href="#">Inicio</a>
           <a href="#">Menú</a>
@@ -15,6 +14,8 @@
           <button class="telefono" @click="abrirModalAgregarProducto">+ AGREGAR PRODUCTO</button>
         </div>
       </div>
+    <header>
+      
       <div class="hero">
         <h1>BURGUERSAURIO</h1>
         <p class="subtitulo">La mejor comida rápida de la ciudad</p>
@@ -231,7 +232,7 @@
     <div class="modal-overlay" v-if="modalAgregarProducto" @click.self="cerrarModalAgregarProducto">
       <div class="modal modal-agregar">
         <div class="modal-header">
-          <h2>➕ Nuevo Producto</h2>
+          <h2>Nuevo Producto</h2>
           <button class="cerrar-btn" @click="cerrarModalAgregarProducto">✕</button>
         </div>
         <div class="modal-body agregar-body">

@@ -917,8 +917,8 @@ button.telefono:hover {
 
   /* HEADER */
   header {
-    height: auto;
-    padding: 0 0 30px;
+    height: 200px;
+    background-size: contain;
   }
 
   .barra {
@@ -937,9 +937,11 @@ button.telefono:hover {
   }
 
   .hero {
-    padding: 50px 24px 36px;
     margin-left: 0;
     text-align: center;
+    display: grid;
+    align-items: center;
+    justify-content:start;
   }
 
   .hero h1 {
@@ -1085,6 +1087,20 @@ button.telefono:hover {
   .carrito-total  { font-size: 12px; min-width: 55px; }
 }
 
+@media (max-width: 500px){
+  header {
+    background-image: url("LOGO.png");
+    width: 290px;
+    height: 290px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .hero{
+    display: none;
+  }
+ 
+}
+
 /* ── Móvil pequeño (≤380px): ajustes finos ── */
 @media (max-width: 380px) {
   .navegacion { gap: 14px; }
@@ -1096,7 +1112,6 @@ button.telefono:hover {
   }
 
   .hero h1 { font-size: 24px; }
-
   .opcion { gap: 6px; }
   .btn { font-size: 11px; padding: 6px 10px; }
 }
