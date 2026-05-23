@@ -6,7 +6,7 @@ body {
 
 header {
   position: relative;
-  background-image: url("fondo.png");
+  background-image: url("./src/fondo.png");
   background-size: cover;
   background-position: center;
   padding: 20px 0 40px;
