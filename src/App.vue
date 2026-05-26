@@ -1,21 +1,21 @@
 <template>
   <div class="contenedor">
     <div class="barra">
-        <div class="navegacion">
-          <a href="#">Inicio</a>
-          <a href="#">Menú</a>
-          <a href="#">Pages</a>
-        </div>
-        <div class="info-derecha">
-          <div class="horario">
-            <span class="etiqueta">Lunes – Sábado</span>
-            <span class="valor">12:00 – 21:00</span>
-          </div>
-          <button class="telefono" @click="abrirModalAgregarProducto">+ AGREGAR PRODUCTO</button>
-        </div>
+      <div class="navegacion">
+        <a href="#">Inicio</a>
+        <a href="#">Menú</a>
+        <a href="#">Pages</a>
       </div>
+      <div class="info-derecha">
+        <div class="horario">
+          <span class="etiqueta">Lunes – Sábado</span>
+          <span class="valor">12:00 – 21:00</span>
+        </div>
+        <button class="telefono" @click="abrirModalAgregarProducto">+ AGREGAR PRODUCTO</button>
+      </div>
+    </div>
+
     <header>
-      
       <div class="hero">
         <h1>BURGUERSAURIO</h1>
         <p class="subtitulo">La mejor comida rápida de la ciudad</p>
@@ -66,13 +66,12 @@
               </div>
               <button class="edit-stock-btn" @click="abrirModalStock(item)" title="Editar stock">➕</button>
             </div>
+            <!-- Solo el botón agregar, sin qty-control -->
             <div class="card-footer">
-              <div class="qty-control">
-                <button class="qty-btn" @click="decrement(item)">−</button>
-                <span class="qty-num">{{ item.qty }}</span>
-                <button class="qty-btn" @click="increment(item)">+</button>
-              </div>
-              <button class="add-btn" @click="agregarAlCarrito(item)" title="Agregar al carrito">+</button>
+              <button class="add-btn-full" @click="agregarAlCarrito(item)" :disabled="item.stock === 0"
+                title="Agregar al carrito">
+                {{ item.stock === 0 ? 'Agotado' : '+ Agregar al carrito' }}
+              </button>
             </div>
           </div>
         </div>
@@ -86,13 +85,9 @@
           <h2>🛒 Pedido</h2>
           <button class="cerrar-btn" @click="cerrarCarrito">✕</button>
         </div>
-
-        <!-- Lista vacía -->
         <div class="carrito-vacio" v-if="carrito.length === 0">
           <p>No hay productos agregados aún.</p>
         </div>
-
-        <!-- Lista de productos -->
         <div class="modal-body" v-else>
           <div class="carrito-item" v-for="(c) in carrito" :key="c.id">
             <img :src="c.imagen" :alt="c.nombre" class="carrito-img" />
@@ -103,14 +98,13 @@
             <div class="carrito-acciones">
               <button class="qty-btn" @click="quitarDelCarrito(c)">−</button>
               <span class="qty-num">{{ c.cantidad }}</span>
-              <button class="qty-btn" @click="sumarEnCarrito(c)">+</button>
+              <button class="qty-btn" @click="sumarEnCarrito(c)" :disabled="c.cantidad >= obtenerStock(c.id)"
+                :style="c.cantidad >= obtenerStock(c.id) ? 'opacity:0.3; cursor:not-allowed' : ''">+</button>
               <button class="eliminar-btn" @click="eliminarDelCarrito(c)">🗑</button>
             </div>
             <span class="carrito-total">${{ (c.precio * c.cantidad).toLocaleString() }}</span>
           </div>
         </div>
-
-        <!-- Total + botón finalizar -->
         <div class="modal-footer" v-if="carrito.length > 0">
           <div class="total-linea">
             <span>Total</span>
@@ -128,19 +122,15 @@
           <h2>✅ ¡Compra Exitosa!</h2>
           <button class="cerrar-btn" @click="modalConfirmacion = false">✕</button>
         </div>
-
-        <!-- Vista previa factura -->
         <div class="factura-preview" id="factura-contenido">
           <div class="factura-header">
-            <div class="factura-logo">🦕 BURGUERSAURIO</div>
+            <div class="factura-logo">BURGUERSAURIO</div>
             <div class="factura-meta">
               <span class="factura-num">Factura #{{ facturaActual.numero }}</span>
               <span class="factura-fecha">{{ facturaActual.fecha }}</span>
             </div>
           </div>
-
           <div class="factura-divider"></div>
-
           <table class="factura-tabla">
             <thead>
               <tr>
@@ -159,9 +149,7 @@
               </tr>
             </tbody>
           </table>
-
           <div class="factura-divider"></div>
-
           <div class="factura-totales">
             <div class="factura-total-row">
               <span>Subtotal:</span>
@@ -176,16 +164,11 @@
               <span>${{ facturaActual.total.toLocaleString() }}</span>
             </div>
           </div>
-
           <div class="factura-divider"></div>
           <p class="factura-pie">¡Gracias por tu compra! 🍔 Lunes – Sábado 12:00 – 21:00</p>
         </div>
-
-        <!-- Botones -->
         <div class="modal-footer factura-footer">
-          <button class="descargar-btn" @click="descargarFactura">
-            📥 Descargar Factura PDF
-          </button>
+          <button class="descargar-btn" @click="descargarFactura">📥 Descargar Factura PDF</button>
           <button class="finalizar-btn" @click="modalConfirmacion = false">Cerrar</button>
         </div>
       </div>
@@ -238,7 +221,8 @@
         <div class="modal-body agregar-body">
           <div class="form-group">
             <label>Nombre del producto *</label>
-            <input type="text" v-model="nuevoProducto.nombre" placeholder="Ej: Hamburguesa Especial" class="form-input" />
+            <input type="text" v-model="nuevoProducto.nombre" placeholder="Ej: Hamburguesa Especial"
+              class="form-input" />
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -254,17 +238,20 @@
             </div>
             <div class="form-group">
               <label>Precio (COP) *</label>
-              <input type="number" v-model.number="nuevoProducto.precio" placeholder="Ej: 18500" class="form-input" min="0" />
+              <input type="number" v-model.number="nuevoProducto.precio" placeholder="Ej: 18500" class="form-input"
+                min="0" />
             </div>
           </div>
           <div class="form-group">
             <label>Descripción</label>
-            <textarea v-model="nuevoProducto.descripcion" placeholder="Describe el producto..." class="form-input form-textarea"></textarea>
+            <textarea v-model="nuevoProducto.descripcion" placeholder="Describe el producto..."
+              class="form-input form-textarea"></textarea>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Stock inicial *</label>
-              <input type="number" v-model.number="nuevoProducto.stock" placeholder="Ej: 10" class="form-input" min="0" />
+              <input type="number" v-model.number="nuevoProducto.stock" placeholder="Ej: 10" class="form-input"
+                min="0" />
             </div>
             <div class="form-group">
               <label>URL de imagen</label>
@@ -284,6 +271,14 @@
     </div>
 
   </div>
+
+  <!-- Toast fuera del contenedor para evitar overflow:hidden -->
+  <transition name="toast">
+    <div class="toast-exito" v-if="mensajeExito">
+      ✅ ¡Producto registrado exitosamente!
+    </div>
+  </transition>
+
 </template>
 
 <script setup>
@@ -293,17 +288,11 @@ import { ref } from 'vue';
 const carrito = ref([]);
 const modalAbierto = ref(false);
 const modalConfirmacion = ref(false);
-
 const totalItems = ref(0);
 const totalPrecio = ref(0);
 
-// Factura actual (se llena al finalizar compra)
 const facturaActual = ref({
-  numero: '',
-  fecha: '',
-  items: [],
-  subtotal: 0,
-  total: 0,
+  numero: '', fecha: '', items: [], subtotal: 0, total: 0,
 });
 
 function recalcular() {
@@ -311,29 +300,33 @@ function recalcular() {
   totalPrecio.value = carrito.value.reduce((acc, c) => acc + c.precio * c.cantidad, 0);
 }
 
+// Agrega 1 unidad directamente al carrito sin qty-control
 function agregarAlCarrito(item) {
-  if (item.qty === 0) return;
+  if (item.stock === 0) return;
   const existente = carrito.value.find(c => c.id === item.id);
   if (existente) {
-    existente.cantidad += item.qty;
+    existente.cantidad++;
   } else {
-    carrito.value.push({ ...item, cantidad: item.qty });
+    carrito.value.push({ ...item, cantidad: 1 });
   }
-  item.qty = 0;
   recalcular();
 }
 
 function sumarEnCarrito(c) {
-  c.cantidad++;
-  recalcular();
+  const producto = productos.value.find(p => p.id === c.id);
+  if (producto && c.cantidad < producto.stock) {
+    c.cantidad++;
+    recalcular();
+  }
+}
+
+function obtenerStock(id) {
+  const producto = productos.value.find(p => p.id === id);
+  return producto ? producto.stock : 0;
 }
 
 function quitarDelCarrito(c) {
-  if (c.cantidad > 1) {
-    c.cantidad--;
-  } else {
-    eliminarDelCarrito(c);
-  }
+  if (c.cantidad > 1) { c.cantidad--; } else { eliminarDelCarrito(c); }
   recalcular();
 }
 
@@ -346,37 +339,25 @@ function abrirCarrito() { modalAbierto.value = true; }
 function cerrarCarrito() { modalAbierto.value = false; }
 
 function finalizarCompra() {
-  // 1. Descontar stock de cada producto comprado
   carrito.value.forEach(c => {
     const producto = productos.value.find(p => p.id === c.id);
-    if (producto) {
-      producto.stock = Math.max(0, producto.stock - c.cantidad);
-    }
+    if (producto) producto.stock = Math.max(0, producto.stock - c.cantidad);
   });
-
-  // Actualizar la lista filtrada para reflejar el nuevo stock
   filtrar(categoriaActiva.value);
 
-  // 2. Generar datos de factura antes de vaciar el carrito
   const now = new Date();
   facturaActual.value = {
     numero: generarNumeroFactura(),
-    fecha: now.toLocaleString('es-CO', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-      hour: '2-digit', minute: '2-digit'
-    }),
+    fecha: now.toLocaleString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
     items: carrito.value.map(c => ({ ...c })),
     subtotal: totalPrecio.value,
     total: totalPrecio.value,
   };
 
-  // 3. Vaciar carrito y cerrar modal carrito
   carrito.value = [];
   totalItems.value = 0;
   totalPrecio.value = 0;
   modalAbierto.value = false;
-
-  // 4. Mostrar modal de factura
   modalConfirmacion.value = true;
 }
 
@@ -386,9 +367,7 @@ function generarNumeroFactura() {
   return `BS-${timestamp}-${random}`;
 }
 
-// ── Descarga de Factura PDF con jsPDF ──
 async function descargarFactura() {
-  // Cargar jsPDF dinámicamente desde CDN
   if (!window.jspdf) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -398,120 +377,104 @@ async function descargarFactura() {
       document.head.appendChild(script);
     });
   }
-
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-
-  const margen = 20;
-  const anchoUtil = 170;
+  const margen = 15, anchoUtil = 180;
   let y = 20;
 
   // ── Encabezado ──
   doc.setFillColor(30, 30, 30);
-  doc.rect(0, 0, 210, 40, 'F');
-
+  doc.rect(0, 0, 210, 52, 'F');
   doc.setTextColor(255, 193, 7);
-  doc.setFontSize(22);
+  doc.setFontSize(30);                        // era 22
   doc.setFont('helvetica', 'bold');
-  doc.text('BURGUERSAURIO', 105, 18, { align: 'center' });
-
+  doc.text('BURGUERSAURIO', 105, 22, { align: 'center' });
   doc.setTextColor(200, 200, 200);
-  doc.setFontSize(9);
+  doc.setFontSize(13);                        // era 9
   doc.setFont('helvetica', 'normal');
-  doc.text('La mejor comida rapida de la ciudad', 105, 26, { align: 'center' });
-  doc.text('Lunes - Sabado  12:00 - 21:00', 105, 32, { align: 'center' });
+  doc.text('La mejor comida rapida de la ciudad', 105, 34, { align: 'center' });
+  doc.text('Lunes - Sabado  12:00 - 21:00', 105, 44, { align: 'center' });
 
-  y = 52;
+  y = 64;
 
-  // ── Datos de la factura ──
+  // ── Número y fecha ──
   doc.setTextColor(40, 40, 40);
-  doc.setFontSize(11);
+  doc.setFontSize(16);                        // era 11
   doc.setFont('helvetica', 'bold');
   doc.text('FACTURA DE VENTA', margen, y);
-
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(13);                        // era 9
   doc.text(`No. ${facturaActual.value.numero}`, 210 - margen, y, { align: 'right' });
-  y += 6;
+  y += 9;
   doc.text(`Fecha: ${facturaActual.value.fecha}`, 210 - margen, y, { align: 'right' });
+  y += 12;
 
-  y += 10;
-
-  // ── Línea separadora ──
   doc.setDrawColor(220, 220, 220);
   doc.setLineWidth(0.5);
   doc.line(margen, y, 210 - margen, y);
-  y += 8;
+  y += 10;
 
   // ── Cabecera tabla ──
   doc.setFillColor(30, 30, 30);
-  doc.rect(margen, y - 5, anchoUtil, 9, 'F');
+  doc.rect(margen, y - 6, anchoUtil, 12, 'F');
   doc.setTextColor(255, 193, 7);
-  doc.setFontSize(9);
+  doc.setFontSize(14);                        // era 9
   doc.setFont('helvetica', 'bold');
   doc.text('PRODUCTO', margen + 2, y);
-  doc.text('CANT.', margen + 95, y, { align: 'center' });
-  doc.text('PRECIO UNIT.', margen + 128, y, { align: 'right' });
+  doc.text('CANT.', margen + 100, y, { align: 'center' });
+  doc.text('PRECIO UNIT.', margen + 140, y, { align: 'right' });
   doc.text('SUBTOTAL', margen + anchoUtil - 2, y, { align: 'right' });
-
-  y += 8;
+  y += 12;
 
   // ── Filas de productos ──
   doc.setTextColor(40, 40, 40);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-
+  doc.setFontSize(14);                        // era 9
   facturaActual.value.items.forEach((item, index) => {
     if (index % 2 === 0) {
       doc.setFillColor(248, 248, 248);
-      doc.rect(margen, y - 4, anchoUtil, 8, 'F');
+      doc.rect(margen, y - 5, anchoUtil, 11, 'F');
     }
     doc.text(item.nombre, margen + 2, y);
-    doc.text(String(item.cantidad), margen + 95, y, { align: 'center' });
-    doc.text(`$${item.precio.toLocaleString('es-CO')}`, margen + 128, y, { align: 'right' });
+    doc.text(String(item.cantidad), margen + 100, y, { align: 'center' });
+    doc.text(`$${item.precio.toLocaleString('es-CO')}`, margen + 140, y, { align: 'right' });
     doc.text(`$${(item.precio * item.cantidad).toLocaleString('es-CO')}`, margen + anchoUtil - 2, y, { align: 'right' });
-    y += 9;
+    y += 13;                                  // era 9 — más espacio entre filas
   });
 
-  y += 4;
-
-  // ── Línea separadora ──
+  y += 6;
   doc.setDrawColor(180, 180, 180);
   doc.line(margen, y, 210 - margen, y);
-  y += 8;
+  y += 10;
 
   // ── Totales ──
-  const colLabel = 130;
-  const colVal = 210 - margen;
-
+  const colLabel = 140, colVal = 210 - margen;
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(13);                        // era 9
   doc.setTextColor(80, 80, 80);
   doc.text('Subtotal:', colLabel, y, { align: 'right' });
   doc.text(`$${facturaActual.value.subtotal.toLocaleString('es-CO')}`, colVal, y, { align: 'right' });
-  y += 7;
-
+  y += 10;
   doc.text('IVA (0%):', colLabel, y, { align: 'right' });
   doc.text('$0', colVal, y, { align: 'right' });
-  y += 4;
+  y += 6;
 
-  // Total final con fondo
+  // ── Total final ──
   doc.setFillColor(30, 30, 30);
-  doc.rect(100, y - 1, 90, 10, 'F');
+  doc.rect(95, y - 2, 100, 14, 'F');
   doc.setTextColor(255, 193, 7);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.text('TOTAL:', colLabel, y + 6, { align: 'right' });
-  doc.text(`$${facturaActual.value.total.toLocaleString('es-CO')}`, colVal, y + 6, { align: 'right' });
+  doc.setFontSize(16);                        // era 11
+  doc.text('TOTAL:', colLabel, y + 8, { align: 'right' });
+  doc.text(`$${facturaActual.value.total.toLocaleString('es-CO')}`, colVal, y + 8, { align: 'right' });
+  y += 28;
 
-  y += 22;
-
-  // ── Pie de página ──
+  // ── Pie ──
   doc.setDrawColor(220, 220, 220);
   doc.line(margen, y, 210 - margen, y);
-  y += 8;
+  y += 10;
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
+  doc.setFontSize(12);                        // era 8
   doc.setTextColor(150, 150, 150);
   doc.text('Gracias por tu compra. Este documento es valido como comprobante de pago.', 105, y, { align: 'center' });
 
@@ -562,9 +525,6 @@ function filtrar(categoria) {
     : productos.value.filter(p => p.categoria === categoria);
 }
 
-function increment(item) { if (item.qty < item.stock) item.qty++; }
-function decrement(item) { if (item.qty > 0) item.qty--; }
-
 // ── Modal Editar Stock ──
 const modalStockAbierto = ref(false);
 const productoEditandoStock = ref(null);
@@ -575,19 +535,14 @@ function abrirModalStock(item) {
   nuevoStock.value = item.stock;
   modalStockAbierto.value = true;
 }
-
 function cerrarModalStock() {
   modalStockAbierto.value = false;
   productoEditandoStock.value = null;
 }
-
 function guardarStock() {
   if (productoEditandoStock.value && nuevoStock.value >= 0) {
     const prod = productos.value.find(p => p.id === productoEditandoStock.value.id);
-    if (prod) {
-      prod.stock = nuevoStock.value;
-      filtrar(categoriaActiva.value);
-    }
+    if (prod) { prod.stock = nuevoStock.value; filtrar(categoriaActiva.value); }
   }
   cerrarModalStock();
 }
@@ -595,26 +550,18 @@ function guardarStock() {
 // ── Modal Agregar Producto ──
 const modalAgregarProducto = ref(false);
 const errorAgregar = ref('');
-const nuevoProducto = ref({
-  nombre: '',
-  categoria: '',
-  precio: null,
-  descripcion: '',
-  stock: null,
-  imagen: '',
-});
+const mensajeExito = ref(false);
+const nuevoProducto = ref({ nombre: '', categoria: '', precio: null, descripcion: '', stock: null, imagen: '' });
 
 function abrirModalAgregarProducto() {
   nuevoProducto.value = { nombre: '', categoria: '', precio: null, descripcion: '', stock: null, imagen: '' };
   errorAgregar.value = '';
   modalAgregarProducto.value = true;
 }
-
 function cerrarModalAgregarProducto() {
   modalAgregarProducto.value = false;
   errorAgregar.value = '';
 }
-
 function agregarProducto() {
   const p = nuevoProducto.value;
   if (!p.nombre.trim()) { errorAgregar.value = 'El nombre es obligatorio.'; return; }
@@ -624,8 +571,7 @@ function agregarProducto() {
 
   const maxId = productos.value.reduce((max, prod) => Math.max(max, prod.id), 0);
   productos.value.push({
-    id: maxId + 1,
-    qty: 0,
+    id: maxId + 1, qty: 0,
     categoria: p.categoria,
     nombre: p.nombre.trim(),
     descripcion: p.descripcion.trim(),
@@ -635,7 +581,12 @@ function agregarProducto() {
   });
 
   filtrar(categoriaActiva.value);
-  cerrarModalAgregarProducto();
+
+  // 1. Mostrar toast
+  mensajeExito.value = true;
+  // 2. Cerrar modal con pequeño delay
+  setTimeout(() => { modalAgregarProducto.value = false; errorAgregar.value = ''; }, 100);
+  // 3. Ocultar toast a los 3.5s
+  setTimeout(() => { mensajeExito.value = false; }, 3500);
 }
 </script>
-

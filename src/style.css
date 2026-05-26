@@ -76,7 +76,7 @@ header {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0 0 12px;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 .subtitulo {
@@ -182,64 +182,66 @@ header {
   gap: 12px;
 }
 
-.qty-control {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.card-footer {
+  margin-top: auto;
 }
 
-.qty-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 0.5px solid #444;
-  background: #2a2a2a;
-  color: #fff;
-  font-size: 16px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s;
-  user-select: none;
-}
-
-.qty-btn:hover {
-  background: #3a3a3a;
-}
-
-.qty-num {
-  font-size: 14px;
-  font-weight: 500;
-  min-width: 14px;
-  text-align: center;
-}
-
-.add-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+.add-btn-full {
+  width: 100%;
   background: #e8ff47;
   border: none;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 700;
   color: #111;
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.add-btn-full:hover {
+  background: #d4eb38;
+  transform: scale(1.02);
+}
+
+.add-btn-full:active {
+  transform: scale(0.97);
+}
+
+.add-btn-full:disabled {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Toast éxito ── */
+.toast-exito {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: #1e7e1e;
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.12s, background 0.15s;
+  gap: 8px;
 }
 
-.add-btn:hover {
-  background: #d4eb38;
-  transform: scale(1.07);
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.3s ease;
 }
 
-.add-btn:active {
-  transform: scale(0.96);
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 .h2 {
@@ -280,6 +282,7 @@ header {
   border-color: #c0392b;
   font-weight: 600;
 }
+
 /* ── Modal overlay ── */
 .modal-overlay {
   position: fixed;
@@ -369,12 +372,12 @@ header {
 }
 
 .carrito-nombre {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
 }
 
 .carrito-sub {
-  font-size: 12px;
+  font-size: 16px;
   color: #888;
 }
 
@@ -398,7 +401,7 @@ header {
 }
 
 .carrito-total {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #e8ff47;
   min-width: 70px;
@@ -473,8 +476,13 @@ header {
   padding: 0 6% 0 24%;
   margin-bottom: 15px;
 }
-.h2 { color: white; font-size: 30px; font-weight: bold; }
- 
+
+.h2 {
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+
 .b-listado {
   position: relative;
   background: #c0392b;
@@ -487,7 +495,11 @@ header {
   transition: background 0.2s;
   margin-right: 27%;
 }
-.b-listado:hover { background: #a93226; }
+
+.b-listado:hover {
+  background: #a93226;
+}
+
 .cant-listado {
   position: absolute;
   top: -6px;
@@ -524,9 +536,10 @@ header {
 
 .factura-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: normal;
   align-items: flex-start;
   margin-bottom: 12px;
+  flex-direction: column;
 }
 
 .factura-logo {
@@ -570,7 +583,7 @@ header {
   color: #ffc107;
   padding: 6px 8px;
   text-align: left;
-  font-size: 11px;
+  font-size: 16px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -585,14 +598,20 @@ header {
   padding: 5px 8px;
   border-bottom: 1px solid #f0f0f0;
   color: #333;
+  font-size: 16px;
 }
 
 .factura-tabla tr:nth-child(even) td {
   background: #fafafa;
 }
 
-.text-center { text-align: center !important; }
-.text-right { text-align: right !important; }
+.text-center {
+  text-align: center !important;
+}
+
+.text-right {
+  text-align: right !important;
+}
 
 .factura-totales {
   display: flex;
@@ -605,7 +624,7 @@ header {
 .factura-total-row {
   display: flex;
   gap: 30px;
-  font-size: 12px;
+  font-size: 16px;
   color: #555;
 }
 
@@ -613,7 +632,7 @@ header {
   background: #1a1a1a;
   color: #ffc107 !important;
   font-weight: bold;
-  font-size: 14px !important;
+  font-size: 16px !important;
   padding: 6px 10px;
   border-radius: 4px;
 }
@@ -667,6 +686,7 @@ button.telefono {
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
+
 button.telefono:hover {
   background: red;
   color: #1a1a1a;
@@ -699,6 +719,7 @@ button.telefono:hover {
   transition: background 0.15s;
   line-height: 1.4;
 }
+
 .edit-stock-btn:hover {
   background: #f0f0f0;
 }
@@ -772,6 +793,7 @@ button.telefono:hover {
   outline: none;
   color: #1a1a1a;
 }
+
 .stock-input:focus {
   border-color: #ffc107;
 }
@@ -799,6 +821,7 @@ button.telefono:hover {
   cursor: pointer;
   transition: background 0.15s;
 }
+
 .stock-quick-btn:hover {
   background: #333;
 }
@@ -815,7 +838,7 @@ button.telefono:hover {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 10px 0;
+  padding: 10px 10px;
 }
 
 .form-group {
@@ -850,6 +873,7 @@ button.telefono:hover {
   width: 100%;
   box-sizing: border-box;
 }
+
 .form-input:focus {
   border-color: #ffc107;
   background: #fff;
@@ -894,6 +918,7 @@ button.telefono:hover {
   cursor: pointer;
   transition: background 0.15s;
 }
+
 .cerrar-btn-outline:hover {
   background: #f0f0f0;
 }
@@ -909,7 +934,10 @@ button.telefono:hover {
     max-width: 960px;
     margin: 0 auto;
   }
-  .card { width: 100%; }
+
+  .card {
+    width: 100%;
+  }
 }
 
 /* ── Tablet (≤900px): grilla 3 → 2 cols + header compacto ── */
@@ -926,9 +954,13 @@ button.telefono:hover {
     gap: 12px;
   }
 
-  .navegacion { gap: 20px; }
+  .navegacion {
+    gap: 20px;
+  }
 
-  .info-derecha { gap: 16px; }
+  .info-derecha {
+    gap: 16px;
+  }
 
   button.telefono {
     font-size: 12px;
@@ -941,19 +973,30 @@ button.telefono:hover {
     text-align: center;
     display: grid;
     align-items: center;
-    justify-content:start;
+    justify-content: start;
   }
 
   .hero h1 {
     font-size: 40px;
   }
 
-  .subtitulo { font-size: 15px; }
+  .subtitulo {
+    font-size: 15px;
+  }
 
   /* MENÚ + FILTROS */
-  .me { padding: 0 24px; }
-  .b-listado { margin-right: 0; }
-  .opcion { gap: 10px; padding: 0 16px; }
+  .me {
+    padding: 0 24px;
+  }
+
+  .b-listado {
+    margin-right: 0;
+  }
+
+  .opcion {
+    gap: 10px;
+    padding: 0 16px;
+  }
 
   /* GRILLA */
   .contenedor-comidas {
@@ -985,7 +1028,9 @@ button.telefono:hover {
     justify-content: center;
   }
 
-  .navegacion a { font-size: 13px; }
+  .navegacion a {
+    font-size: 13px;
+  }
 
   /* info-derecha: horario a la izq, botón a la der */
   .info-derecha {
@@ -1018,7 +1063,9 @@ button.telefono:hover {
     letter-spacing: 0.05em;
   }
 
-  .subtitulo { font-size: 13px; }
+  .subtitulo {
+    font-size: 13px;
+  }
 
   /* MENÚ + FILTROS */
   .me {
@@ -1026,7 +1073,9 @@ button.telefono:hover {
     margin-bottom: 12px;
   }
 
-  .h2 { font-size: 24px; }
+  .h2 {
+    font-size: 24px;
+  }
 
   .b-listado {
     padding: 8px 16px;
@@ -1040,7 +1089,10 @@ button.telefono:hover {
     justify-content: center;
   }
 
-  .btn { font-size: 12px; padding: 7px 13px; }
+  .btn {
+    font-size: 12px;
+    padding: 7px 13px;
+  }
 
   /* GRILLA: 1 columna */
   .contenedor-comidas {
@@ -1050,10 +1102,21 @@ button.telefono:hover {
     margin: 0 auto;
   }
 
-  .card { width: 100%; }
-  .card-img-wrap { height: 190px; }
-  .card-title { font-size: 18px; }
-  .card-desc  { font-size: 13px; }
+  .card {
+    width: 100%;
+  }
+
+  .card-img-wrap {
+    height: 190px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+  }
 
   /* MODALES */
   .modal,
@@ -1065,29 +1128,71 @@ button.telefono:hover {
     border-radius: 14px;
   }
 
-  .modal-header { padding: 14px 16px; }
-  .modal-body   { padding: 10px 16px; }
-  .modal-footer { padding: 12px 16px 16px; }
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-body {
+    padding: 10px 16px;
+  }
+
+  .modal-footer {
+    padding: 12px 16px 16px;
+  }
 
   /* Factura compacta */
-  .factura-preview  { padding: 12px; font-size: 11px; }
+  .factura-preview {
+    padding: 12px;
+    font-size: 11px;
+  }
+
   .factura-tabla th,
-  .factura-tabla td { padding: 4px 5px; font-size: 10px; }
-  .factura-footer   { flex-direction: column; align-items: stretch; }
-  .descargar-btn, .finalizar-btn { width: 100%; text-align: center; }
+  .factura-tabla td {
+    padding: 4px 5px;
+    font-size: 14px;
+  }
+
+  .factura-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .descargar-btn,
+  .finalizar-btn {
+    width: 100%;
+    text-align: center;
+  }
 
   /* Form agregar: columnas → fila única */
-  .form-row { flex-direction: column; }
+  .form-row {
+    flex-direction: column;
+  }
 
   /* Carrito compacto */
-  .carrito-item   { gap: 8px; }
-  .carrito-img    { width: 44px; height: 44px; }
-  .carrito-nombre { font-size: 12px; }
-  .carrito-sub    { font-size: 11px; }
-  .carrito-total  { font-size: 12px; min-width: 55px; }
+  .carrito-item {
+    gap: 8px;
+  }
+
+  .carrito-img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .carrito-nombre {
+    font-size: 16px;
+  }
+
+  .carrito-sub {
+    font-size: 16px;
+  }
+
+  .carrito-total {
+    font-size: 16px;
+    min-width: 55px;
+  }
 }
 
-@media (max-width: 500px){
+@media (max-width: 500px) {
   header {
     background-image: url("/LOGO.png");
     width: 290px;
@@ -1095,23 +1200,38 @@ button.telefono:hover {
     margin: 0 auto 20px;
     position: relative;
   }
-  .hero{
+
+  .hero {
     display: none;
   }
- 
+
 }
 
 /* ── Móvil pequeño (≤380px): ajustes finos ── */
 @media (max-width: 380px) {
-  .navegacion { gap: 14px; }
-  .navegacion a { font-size: 12px; }
+  .navegacion {
+    gap: 14px;
+  }
+
+  .navegacion a {
+    font-size: 12px;
+  }
 
   button.telefono {
     font-size: 10px;
     padding: 6px 8px;
   }
 
-  .hero h1 { font-size: 24px; }
-  .opcion { gap: 6px; }
-  .btn { font-size: 11px; padding: 6px 10px; }
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .opcion {
+    gap: 6px;
+  }
+
+  .btn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
 }
